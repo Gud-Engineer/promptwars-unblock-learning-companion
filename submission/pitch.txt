@@ -1,0 +1,1 @@
+Unblock is a diagnosis-first learning companion. Instead of giving generic explanations, it helps learners who studied but still feel stuck. It asks diagnostic questions, identifies the exact misconception or prerequisite gap, adapts a rescue path using understanding, pace, and confidence signals, and shows recovery through a verification gate.

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unblock — Python Firebase Firestore</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="brand"><span></span>Unblock</div>
+    <div id="modeBadge" class="badge">Loading mode…</div>
+  </header>
+
+  <nav class="progress-bar" aria-label="Progress">
+    <ol class="progress-steps">
+      <li id="stepStart" class="active">1. Intake</li>
+      <li id="stepQuestions">2. Diagnose</li>
+      <li id="stepDiagnosis">3. Reveal</li>
+      <li id="stepRescue">4. Rescue</li>
+      <li id="stepRecovery">5. Report</li>
+    </ol>
+  </nav>
+
+  <main id="main" class="container" tabindex="-1">
+    <section id="screenStart" class="screen active" aria-labelledby="heroTitle">
+      <p class="eyebrow">Learning Companion · Python + Firebase + Firestore</p>
+      <h1 id="heroTitle">You studied. You still don't get it. <em>Let's find why.</em></h1>
+      <p class="lead">Unblock diagnoses the exact misconception or prerequisite gap, then creates a targeted rescue path using understanding, pace, and confidence signals.</p>
+
+      <form id="startForm" class="panel">
+        <label for="subject">Subject</label>
+        <select id="subject" required>
+          <option>Programming</option>
+          <option>Maths</option>
+          <option>Physics</option>
+          <option>Biology</option>
+          <option>Statistics</option>
+          <option>English</option>
+          <option>Economics</option>
+        </select>
+
+        <label for="level">Current level</label>
+        <select id="level">
+          <option value="not_sure">Not sure</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+
+        <label for="goal">Goal</label>
+        <select id="goal">
+          <option value="understand_and_apply">Understand and apply</option>
+          <option value="exam_prep">Exam preparation</option>
+          <option value="interview_prep">Interview preparation</option>
+          <option value="project_work">Project work</option>
+        </select>
+
+        <label for="stuckText">Where are you stuck?</label>
+        <textarea id="stuckText" minlength="10" maxlength="1200" required>I've watched 4 hours on recursion. I understand the concept, but every time I try to write actual code I freeze. I don't know where to start.</textarea>
+        <p class="hint">No sensitive personal details. This demo can save learning sessions to Firestore.</p>
+
+        <div id="startError" class="form-error hidden" role="alert"></div>
+        <button id="startBtn" class="primary" type="submit">
+          <span class="btn-text">Start diagnosis →</span>
+          <span class="btn-loader hidden">Starting...</span>
+        </button>
+      </form>
+    </section>
+
+    <section id="screenQuestions" class="screen" aria-labelledby="questionsTitle">
+      <p class="eyebrow">Step 1 · Diagnose</p>
+      <h2 id="questionsTitle">Answer honestly. This is diagnosis, not grading.</h2>
+      <p id="assistantMessage" class="lead"></p>
+      <div id="questionsArea" class="stack" aria-live="polite"></div>
+      <div class="actions">
+        <button id="backStart" class="secondary" type="button">← Start over</button>
+        <button id="revealBtn" class="primary" type="button" disabled>
+          <span class="btn-text">Reveal blocker →</span>
+          <span class="btn-loader hidden">Diagnosing...</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="screenDiagnosis" class="screen" aria-labelledby="diagnosisTitle">
+      <p class="eyebrow">Step 2 · Blocker Reveal</p>
+      <h2 id="diagnosisTitle">You are not weak. You are blocked at one specific point.</h2>
+      <article id="diagnosisCard" class="panel highlight" aria-live="polite"></article>
+      <div class="actions">
+        <button id="restartBtn" class="secondary" type="button">Start over</button>
+        <button id="rescueBtn" class="primary" type="button">See rescue path →</button>
+      </div>
+    </section>
+
+    <section id="screenRescue" class="screen" aria-labelledby="rescueTitle">
+      <p class="eyebrow">Step 3 · Rescue Path</p>
+      <h2 id="rescueTitle">A targeted path built from the detected blocker.</h2>
+      <ol id="rescueList" class="timeline"></ol>
+      <form id="verifyForm" class="panel">
+        <fieldset>
+          <legend id="verifyLegend">Verification question</legend>
+          <div id="verifyOptions" class="options"></div>
+        </fieldset>
+        <div id="verifyError" class="form-error hidden" role="alert"></div>
+        <button id="verifyBtn" class="primary" type="submit">
+          <span class="btn-text">Check recovery →</span>
+          <span class="btn-loader hidden">Checking...</span>
+        </button>
+      </form>
+    </section>
+
+    <section id="screenRecovery" class="screen" aria-labelledby="recoveryTitle">
+      <p class="eyebrow">Step 5 · Recovery Report</p>
+      <h2 id="recoveryTitle">You're getting unblocked. Keep going.</h2>
+      <article id="recoveryCard" class="panel success" aria-live="polite"></article>
+      <div class="actions">
+        <button id="finishBtn" class="primary" type="button">Finish session</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" class="toast hidden"></div>
+
+  <script>
+    window.UNBLOCK_FIREBASE_CONFIG = {{ firebase_config | tojson }};
+    window.UNBLOCK_FIREBASE_CONFIGURED = {{ firebase_configured | tojson }};
+  </script>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
